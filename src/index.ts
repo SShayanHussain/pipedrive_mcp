@@ -210,6 +210,10 @@ app.post(MCP_ENDPOINT, async (req, res) => {
   }
 });
 
+app.get('/health', (req, res) => {
+  res.json({ status: 'ok', transport: 'sse', version: '2.0.0' });
+});
+
 app.listen(PORT, () => {
   console.log(`Global Pipedrive MCP Server listening on port ${PORT}`);
   console.log(`OAuth Login URL: http://localhost:${PORT}/auth/login`);
